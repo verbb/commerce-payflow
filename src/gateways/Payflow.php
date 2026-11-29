@@ -12,7 +12,7 @@ use craft\commerce\models\PaymentSource;
 use Omnipay\Common\AbstractGateway;
 use Omnipay\Common\Message\ResponseInterface;
 use Omnipay\Omnipay;
-use Omnipay\PayFlow\ProGateway;
+use Omnipay\Payflow\ProGateway;
 
 class Payflow extends CreditCardGateway
 {
@@ -55,8 +55,8 @@ class Payflow extends CreditCardGateway
             $request['currency'] = null;
         }
 
-        if ($paymentForm && $paymentForm->hasProperty('cardReference') && $paymentForm->cardReference) {
-            $request['cardReference'] = $paymentForm->cardReference;
+        if ($paymentForm instanceof PayflowPaymentForm && $paymentForm->getCardReference()) {
+            $request['cardReference'] = $paymentForm->getCardReference();
         }
     }
 

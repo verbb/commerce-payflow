@@ -6,16 +6,32 @@ use craft\commerce\models\PaymentSource;
 
 class PayflowPaymentForm extends CreditCardPaymentForm
 {
-    public $cardReference;
+    // Properties
+    // =========================================================================
+
+    /**
+     * Stored outside the model attributes so request mass assignment cannot provide payment authority.
+     * Untyped to keep PHP 7.2 support.
+     */
+    private $_cardReference;
+
+
+    // Public Methods
+    // =========================================================================
+
+    public function getCardReference(): ?string
+    {
+        return $this->_cardReference;
+    }
 
     public function populateFromPaymentSource(PaymentSource $paymentSource)
     {
-        $this->cardReference = $paymentSource->token;
+        $this->_cardReference = $paymentSource->token;
     }
 
     public function rules(): array
     {
-        if (empty($this->cardReference)) {
+        if (empty($this->_cardReference)) {
             return parent::rules();
         }
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+- Fixed a high-severity payment integrity vulnerability.
+
 ## 2.2.0 - 2024-06-05
 
 ### Changed
