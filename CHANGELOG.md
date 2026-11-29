@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+- Fixed a high-severity payment integrity vulnerability.
+
 ## 3.0.4 - 2026-11-29
 
 ### Added
