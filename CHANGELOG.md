@@ -3,7 +3,7 @@
 ## Unreleased
 
 ### Fixed
-- Fixed a high-severity payment integrity vulnerability.
+- Fixed two high-severity payment integrity vulnerabilities.
 
 ## 3.0.4 - 2026-11-29
 
