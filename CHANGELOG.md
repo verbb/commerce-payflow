@@ -2,12 +2,8 @@
 
 ## Unreleased
 
-### Changed
-- Payflow payments are now sent in the order's payment currency instead of always the primary currency. Stores that accept more than one currency should check their Payflow account supports each one.
-- Payflow captures and refunds now send the currency of the original transaction, and test mode no longer removes the currency.
-
 ### Fixed
-- Fixed two high-severity payment integrity vulnerabilities.
+- Fixed a high-severity payment integrity vulnerability.
 
 ## 2.2.0 - 2024-06-05
 

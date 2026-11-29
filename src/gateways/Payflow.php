@@ -10,8 +10,6 @@ use craft\commerce\models\payments\BasePaymentForm;
 use craft\commerce\models\PaymentSource;
 
 use Omnipay\Common\AbstractGateway;
-use Omnipay\Common\Message\AbstractRequest;
-use Omnipay\Common\Message\RequestInterface;
 use Omnipay\Common\Message\ResponseInterface;
 use Omnipay\Omnipay;
 use Omnipay\Payflow\ProGateway;
@@ -29,12 +27,6 @@ class Payflow extends CreditCardGateway
 
     public $sendCartInfo = true;
 
-    /**
-     * The currency of the request being sent. Payflow capture and refund request data leaves out the
-     * currency, so the plugin's send listener reads it from here. Untyped to keep PHP 7.2 support.
-     */
-    private $_sendingCurrency;
-
 
     // Public Methods
     // =========================================================================
@@ -42,11 +34,6 @@ class Payflow extends CreditCardGateway
     public static function displayName(): string
     {
         return Craft::t('commerce', 'PayPal Payflow');
-    }
-
-    public function getSendingCurrency(): ?string
-    {
-        return $this->_sendingCurrency;
     }
 
     public function getPaymentFormModel(): BasePaymentForm
@@ -62,6 +49,11 @@ class Payflow extends CreditCardGateway
     public function populateRequest(array &$request, BasePaymentForm $paymentForm = null)
     {
         parent::populateRequest($request, $paymentForm);
+
+        // Temp Fix for "Invalid or unsupported currency code" - investigate more!
+        if ($this->testMode) {
+            $request['currency'] = null;
+        }
 
         if ($paymentForm instanceof PayflowPaymentForm && $paymentForm->getCardReference()) {
             $request['cardReference'] = $paymentForm->getCardReference();
@@ -95,17 +87,6 @@ class Payflow extends CreditCardGateway
         $gateway->setTestMode($this->testMode);
 
         return $gateway;
-    }
-
-    protected function sendRequest(RequestInterface $request): ResponseInterface
-    {
-        $this->_sendingCurrency = $request instanceof AbstractRequest ? $request->getCurrency() : null;
-
-        try {
-            return parent::sendRequest($request);
-        } finally {
-            $this->_sendingCurrency = null;
-        }
     }
 
     protected function extractPaymentSourceDescription(ResponseInterface $response): string
