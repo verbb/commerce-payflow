@@ -10,6 +10,7 @@ use craft\commerce\models\payments\BasePaymentForm;
 use craft\commerce\models\PaymentSource;
 
 use Omnipay\Common\AbstractGateway;
+use Omnipay\Common\Message\RequestInterface;
 use Omnipay\Common\Message\ResponseInterface;
 use Omnipay\Omnipay;
 use Omnipay\Payflow\ProGateway;
@@ -27,6 +28,11 @@ class Payflow extends CreditCardGateway
 
     public bool $sendCartInfo = true;
 
+    /**
+     * Payflow capture and refund requests don't include the currency, so keep the transaction's for the request listener.
+     */
+    private ?string $_referenceCurrency = null;
+
 
     // Public Methods
     // =========================================================================
@@ -34,6 +40,11 @@ class Payflow extends CreditCardGateway
     public static function displayName(): string
     {
         return Craft::t('commerce', 'PayPal Payflow');
+    }
+
+    public function getReferenceCurrency(): ?string
+    {
+        return $this->_referenceCurrency;
     }
 
     public function getPaymentFormModel(): BasePaymentForm
@@ -70,6 +81,20 @@ class Payflow extends CreditCardGateway
 
     // Protected Methods
     // =========================================================================
+
+    protected function prepareCaptureRequest(mixed $request, string $reference): RequestInterface
+    {
+        $this->_referenceCurrency = is_array($request) ? ($request['currency'] ?? null) : null;
+
+        return parent::prepareCaptureRequest($request, $reference);
+    }
+
+    protected function prepareRefundRequest(mixed $request, string $reference): RequestInterface
+    {
+        $this->_referenceCurrency = is_array($request) ? ($request['currency'] ?? null) : null;
+
+        return parent::prepareRefundRequest($request, $reference);
+    }
 
     protected function createGateway(): AbstractGateway
     {
