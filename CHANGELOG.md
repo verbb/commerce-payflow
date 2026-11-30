@@ -26,7 +26,7 @@
 ## 4.0.2 - 2026-09-30
 
 ### Fixed
-- Fixed a security issue affecting Payflow saved payment source references.
+- Fixed a security issue affecting Payflow saved payment source references. ([GHSA-hj2h-vcxw-w46j](https://github.com/verbb/commerce-payflow/security/advisories/GHSA-hj2h-vcxw-w46j))
 
 ## 4.0.1 - 2026-09-14
 
