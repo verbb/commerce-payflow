@@ -3,7 +3,7 @@
 ## 3.0.5 - 2026-11-30
 
 ### Fixed
-- Fixed a high-severity payment integrity vulnerability.
+- Fixed a high-severity payment integrity vulnerability. ([GHSA-hj2h-vcxw-w46j](https://github.com/verbb/commerce-payflow/security/advisories/GHSA-hj2h-vcxw-w46j))
 
 ## 3.0.4 - 2026-11-29
 
