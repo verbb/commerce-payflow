@@ -45,5 +45,8 @@
         "handle": "commerce-payflow",
         "changelogUrl": "https://raw.githubusercontent.com/verbb/commerce-payflow/craft-5/CHANGELOG.md",
         "class": "verbb\\payflow\\Payflow"
+    },
+    "config": {
+        "sort-packages": true
     }
 }
