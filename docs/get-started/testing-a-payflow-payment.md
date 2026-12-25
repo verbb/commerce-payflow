@@ -16,7 +16,7 @@ When your checkout lets a logged-in customer reuse a saved payment source, submi
 
 Open that order in Commerce and inspect its transaction history. Check the payment result and the corresponding merchant-account record, rather than treating the browser's confirmation page alone as proof of payment. If the transaction failed, inspect its response message, then check the account credentials, Partner/Vendor values and test-mode selection before retrying.
 
-Your checkout determines whether it requests a purchase or an authorisation. Confirm that the resulting transaction matches the flow you intend to use, including any later capture or refund operation, before accepting live orders. Do not assume creating the gateway also implements your storefront's checkout templates.
+The gateway's **Credit Card Payment Type** setting determines whether a payment is a purchase or an authorisation. If you choose **Authorize Only (Manually Capture)**, you need to capture each payment from its order in Commerce before the funds are transferred to your account. Confirm that the resulting transaction matches the flow you intend to use, including any later capture or refund operation, before accepting live orders. Do not assume creating the gateway also implements your storefront's checkout templates.
 
 ## Use the Live Account
 

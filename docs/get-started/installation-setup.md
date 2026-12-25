@@ -18,4 +18,4 @@ composer require verbb/commerce-payflow && php craft plugin/install commerce-pay
 ```
 
 ## First Steps
-To add the payment gateway, go to **Commerce** → **Settings** → **Gateways**, create a new gateway, and set the gateway type to `Payflow`. Then follow [Testing a Payflow Payment](testing-a-payflow-payment.md) to enter your credentials and check a payment.
+To add the payment gateway, go to **Commerce** → **Settings** → **Gateways**, create a new gateway, and set **Gateway** to `PayPal Payflow`. Then follow [Testing a Payflow Payment](testing-a-payflow-payment.md) to enter your credentials and check a payment.
